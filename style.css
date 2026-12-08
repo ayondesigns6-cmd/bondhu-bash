@@ -1,0 +1,865 @@
+:root {
+  --soil-deep: #24140a;
+  --soil-dark: #3a2313;
+  --soil-mid: #4d2f1a;
+  --soil-warm: #6b4528;
+  --soil-highlight: #865934;
+  --paddy-green: #698c2f;
+  --gamchha-red: #c9382b;
+  --dawn-gold: #f6d394;
+  --wood-dark: #2f1b0d;
+  --wood-mid: #53331b;
+  --wood-border: #8c5c34;
+  --cream-text: #fbf2dd;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--soil-deep);
+  color: var(--cream-text);
+  font-family: "Hind Siliguri", "Noto Sans Bengali", "Segoe UI", system-ui, -apple-system, sans-serif;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Main full-viewport stage */
+.game-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background: #3a2313;
+}
+
+.game-stage.is-shaking {
+  animation: stage-shake 160ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes stage-shake {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 2px); }
+  45% { transform: translate(3px, -2px); }
+  70% { transform: translate(-2px, 1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* LAYER 1: Bangladeshi village morning backdrop */
+.village-backdrop {
+  position: relative;
+  flex: 0 0 28%;
+  min-height: 145px;
+  max-height: 235px;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #9ec4d5 0%, #e7dcbe 55%, #f6cc8d 100%);
+}
+
+.morning-sun {
+  position: absolute;
+  top: 12%;
+  right: 18%;
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 224, 0.95) 0%,
+    rgba(255, 222, 152, 0.65) 40%,
+    rgba(255, 200, 118, 0) 74%
+  );
+  pointer-events: none;
+}
+
+.village-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mist-band {
+  animation: mist-drift 11s ease-in-out infinite alternate;
+}
+
+@keyframes mist-drift {
+  0% { transform: translateX(-14px); opacity: 0.72; }
+  100% { transform: translateX(14px); opacity: 0.96; }
+}
+
+.paddy-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: crop-sway 4.4s ease-in-out infinite alternate;
+}
+
+.scarecrow-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: scarecrow-bob 3.6s ease-in-out infinite alternate;
+}
+
+@keyframes crop-sway {
+  0% { transform: skewX(-2.2deg); }
+  100% { transform: skewX(2.4deg); }
+}
+
+@keyframes scarecrow-bob {
+  0% { transform: rotate(-1.3deg); }
+  100% { transform: rotate(1.5deg); }
+}
+
+/* Earthy HUD bar integrated at top of scene */
+.hud-bar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 10px 6px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.hud-pill {
+  background: rgba(45, 26, 12, 0.84);
+  border: 1.5px solid rgba(173, 126, 74, 0.65);
+  border-radius: 10px;
+  padding: 5px 10px;
+  box-shadow: 0 2px 6px rgba(24, 12, 4, 0.35);
+}
+
+.hud-brand {
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #f7dfaa;
+  white-space: nowrap;
+}
+
+.hud-metrics {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hud-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 52px;
+  padding: 3px 8px;
+  background: rgba(45, 26, 12, 0.86);
+  border: 1.5px solid rgba(173, 126, 74, 0.62);
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(24, 12, 4, 0.35);
+}
+
+.hud-stat-score {
+  border-color: #d4963f;
+  background: rgba(63, 35, 14, 0.92);
+}
+
+.hud-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #d8ba8a;
+  line-height: 1.1;
+}
+
+.hud-val {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff6e0;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-val.is-urgent {
+  color: #ff8c73;
+  animation: pulse-urgent 450ms ease-in-out infinite alternate;
+}
+
+@keyframes pulse-urgent {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.mute-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1.5px solid rgba(173, 126, 74, 0.65);
+  background: rgba(45, 26, 12, 0.84);
+  color: #f7dfaa;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mute-btn .icon-sound-off {
+  display: none;
+}
+
+.mute-btn.is-muted .icon-sound-on {
+  display: none;
+}
+
+.mute-btn.is-muted .icon-sound-off {
+  display: block;
+  color: #dba38d;
+}
+
+/* LAYER 2: Freshly ploughed wet farm field */
+.ploughed-field {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px max(12px, env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #4b301b 0%, #3b2313 42%, #29170b 100%);
+  box-shadow: inset 0 10px 18px rgba(23, 12, 5, 0.42);
+  overflow: hidden;
+}
+
+.field-texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Flat 3x3 tappable grid */
+.board-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 18px) clamp(8px, 2.8vw, 20px);
+  width: min(94vw, 440px);
+  height: min(100%, 440px);
+  max-height: 100%;
+  touch-action: manipulation;
+}
+
+/* Individual hole cell */
+.hole {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* Recessed earthen pit behind the rising face */
+.hole-pit {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 10%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at 50% 60%,
+    #140a04 0%,
+    #1e0f07 58%,
+    #362011 85%,
+    #52331d 100%
+  );
+  box-shadow:
+    inset 0 8px 12px rgba(0, 0, 0, 0.85),
+    0 -2px 5px rgba(110, 74, 44, 0.4);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Clipped vertical slot for face rising/sinking */
+.hole-mask {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 0;
+  bottom: 18%;
+  overflow: hidden;
+  border-bottom-left-radius: 44% 18%;
+  border-bottom-right-radius: 44% 18%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Mole container translating up/down inside the clipped hole */
+.mole {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -2%;
+  height: 92%;
+  transform: translateY(108%);
+  transition: transform 145ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.mole.is-up {
+  transform: translateY(4%);
+}
+
+.mole.is-sinking {
+  transform: translateY(108%);
+  transition: transform 175ms cubic-bezier(0.55, 0.06, 0.68, 0.19);
+}
+
+/* Wrapper inside mole that squashes & spins on impact */
+.mole-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 62%;
+}
+
+.mole.is-hit .mole-body {
+  animation: mole-whacked 370ms cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+
+@keyframes mole-whacked {
+  0% {
+    transform: scaleX(1) scaleY(1) rotate(0deg);
+  }
+  18% {
+    transform: scaleX(1.24) scaleY(0.72) rotate(-14deg);
+  }
+  58% {
+    transform: scaleX(0.92) scaleY(1.06) rotate(220deg);
+  }
+  85% {
+    transform: scaleX(1.06) scaleY(0.88) rotate(352deg);
+  }
+  100% {
+    transform: scaleX(0.96) scaleY(0.94) rotate(360deg);
+  }
+}
+
+/* Exact transparent PNG cutout — no box, no circle, no background, object-fit: contain */
+.mole-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 5px rgba(15, 7, 2, 0.45));
+}
+
+/* Small CSS red slap/bump mark overlay on face (does NOT modify PNG) */
+.red-mark {
+  position: absolute;
+  top: 34%;
+  left: 52%;
+  width: 30%;
+  height: 22%;
+  transform: translate(-50%, -50%) rotate(-18deg) scale(0.4);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(220, 26, 26, 0.84) 0%,
+    rgba(235, 58, 42, 0.56) 46%,
+    rgba(220, 26, 26, 0) 76%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.red-mark::after {
+  content: "";
+  position: absolute;
+  inset: 22% 18%;
+  border-top: 2px solid rgba(255, 195, 195, 0.55);
+  border-bottom: 2px solid rgba(175, 12, 12, 0.65);
+  border-radius: 50%;
+}
+
+.mole.is-hit .red-mark {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(-18deg) scale(1);
+  transition: opacity 70ms ease-out, transform 120ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Freshly dug soil mound/lip in FRONT of the lower part of the face */
+.hole-lip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 33%;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.hole-lip svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Unclipped FX overlay layer above hole + soil lip */
+.hole-fx {
+  position: absolute;
+  inset: -18% -12% 0;
+  z-index: 6;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Bamboo stick (Bari) — no hand, no arm, slams diagonally and disappears */
+.bamboo-stick {
+  position: absolute;
+  top: -18%;
+  right: -12%;
+  width: 78%;
+  height: 82%;
+  transform-origin: 86% 18%;
+  opacity: 0;
+  filter: drop-shadow(0 5px 5px rgba(18, 9, 3, 0.55));
+}
+
+.bamboo-stick svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hole.is-whacking .bamboo-stick {
+  animation: bamboo-whack 210ms cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+.hole.is-whacking-left .bamboo-stick {
+  right: auto;
+  left: -12%;
+  transform-origin: 14% 18%;
+  animation: bamboo-whack-left 210ms cubic-bezier(0.18, 0.88, 0.32, 1) forwards;
+}
+
+@keyframes bamboo-whack {
+  0% {
+    opacity: 0.95;
+    transform: translate(18px, -22px) rotate(36deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(-10px, 24px) rotate(-32deg);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(-6px, 16px) rotate(-21deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -6px) rotate(12deg);
+  }
+}
+
+@keyframes bamboo-whack-left {
+  0% {
+    opacity: 0.95;
+    transform: translate(-18px, -22px) scaleX(-1) rotate(36deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(10px, 24px) scaleX(-1) rotate(-32deg);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(6px, 16px) scaleX(-1) rotate(-21deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -6px) scaleX(-1) rotate(12deg);
+  }
+}
+
+/* Dizzy stars circling above head on impact */
+.dizzy-ring {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 66%;
+  height: 28%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.hole.is-impact .dizzy-ring {
+  opacity: 1;
+  animation: dizzy-fade 420ms ease-out forwards;
+}
+
+.dizzy-star {
+  position: absolute;
+  font-size: clamp(13px, 3.2vw, 17px);
+  color: #ffe259;
+  text-shadow: 0 1px 2px #402106, 0 0 6px rgba(255, 224, 92, 0.7);
+  line-height: 1;
+}
+
+.dizzy-star-1 {
+  left: 8%;
+  top: 26%;
+  animation: star-orbit-a 380ms linear infinite;
+}
+
+.dizzy-star-2 {
+  left: 46%;
+  top: 0%;
+  animation: star-orbit-b 380ms linear infinite;
+}
+
+.dizzy-star-3 {
+  right: 8%;
+  top: 28%;
+  animation: star-orbit-c 380ms linear infinite;
+}
+
+@keyframes dizzy-fade {
+  0% { opacity: 0; transform: translateX(-50%) scale(0.7); }
+  20% { opacity: 1; transform: translateX(-50%) scale(1.05); }
+  80% { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(0.85); }
+}
+
+@keyframes star-orbit-a {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(26px, -8px) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes star-orbit-b {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-18px, 12px) rotate(-180deg); }
+  100% { transform: translate(0, 0) rotate(-360deg); }
+}
+
+@keyframes star-orbit-c {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(-24px, -6px) rotate(180deg); }
+  100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+/* Mud splash clumps bursting out of the hole */
+.mud-splash {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.mud-clod {
+  position: absolute;
+  border-radius: 44% 56% 52% 48%;
+  background: #3b2211;
+  box-shadow: inset -1px -1px 2px #1b0e05, inset 1px 1px 1px #72492a;
+  opacity: 0;
+}
+
+.hole.is-impact .mud-clod {
+  animation: mud-fly 420ms cubic-bezier(0.16, 0.82, 0.34, 1) forwards;
+}
+
+.mud-clod-1 { width: 10px; height: 8px; --mx: -38px; --my: -42px; --mr: -110deg; }
+.mud-clod-2 { width: 8px; height: 7px; --mx: -26px; --my: -56px; --mr: -80deg; }
+.mud-clod-3 { width: 11px; height: 8px; --mx: 36px; --my: -44px; --mr: 120deg; }
+.mud-clod-4 { width: 7px; height: 6px; --mx: 24px; --my: -58px; --mr: 95deg; }
+.mud-clod-5 { width: 9px; height: 7px; --mx: -48px; --my: -20px; --mr: -140deg; }
+.mud-clod-6 { width: 9px; height: 7px; --mx: 46px; --my: -22px; --mr: 145deg; }
+.mud-clod-7 { width: 6px; height: 6px; --mx: 4px; --my: -62px; --mr: 65deg; }
+
+@keyframes mud-fly {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(0.75) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(var(--mx) * 0.72), var(--my)) scale(1.1) rotate(calc(var(--mr) * 0.6));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--mx), 12px) scale(0.55) rotate(var(--mr));
+  }
+}
+
+/* Comic impact burst + Bangla sound-word + "+1" */
+.impact-burst {
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hole.is-impact .impact-burst {
+  animation: burst-pop 520ms cubic-bezier(0.2, 1.35, 0.45, 1) forwards;
+}
+
+@keyframes burst-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.45) rotate(-8deg);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -10px) scale(1.12) rotate(4deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1) rotate(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -30px) scale(0.92) rotate(0deg);
+  }
+}
+
+.burst-star-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+}
+
+.burst-svg {
+  position: absolute;
+  inset: -7px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 14px);
+  filter: drop-shadow(0 2px 3px rgba(32, 15, 4, 0.55));
+}
+
+.bangla-sfx {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(0.95rem, 3.6vw, 1.25rem);
+  font-weight: 900;
+  color: #3d1208;
+  text-shadow: 0 1px 0 #fff7c2;
+  white-space: nowrap;
+}
+
+.plus-one {
+  margin-top: 2px;
+  font-size: clamp(0.85rem, 3vw, 1.05rem);
+  font-weight: 900;
+  color: #fff6c9;
+  text-shadow: 0 2px 3px #231105, 0 0 6px rgba(255, 198, 66, 0.65);
+}
+
+/* Start / End overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(24, 14, 7, 0.68);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.overlay.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlay-card {
+  width: min(92vw, 370px);
+  padding: 22px 20px 18px;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #4b2f19 0%, #311d0e 100%);
+  border: 2px solid #a97542;
+  box-shadow:
+    0 18px 40px rgba(10, 5, 2, 0.65),
+    inset 0 1px 0 rgba(255, 224, 168, 0.25);
+}
+
+.overlay-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  background: var(--gamchha-red);
+  color: #fff6ea;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.08;
+  font-weight: 900;
+  color: #ffe3a6;
+  text-shadow: 0 3px 0 #261408;
+}
+
+.overlay-subtitle {
+  margin: 8px 0 14px;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: #eed8b5;
+}
+
+.result-box {
+  margin: 12px 0 16px;
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: rgba(25, 13, 6, 0.55);
+  border: 1px solid rgba(173, 126, 74, 0.45);
+}
+
+.result-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.result-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 72px;
+}
+
+.result-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #cfa974;
+}
+
+.result-num {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #fff3d1;
+  font-variant-numeric: tabular-nums;
+}
+
+.result-divider {
+  width: 1px;
+  height: 36px;
+  background: rgba(173, 126, 74, 0.4);
+}
+
+.result-breakdown {
+  margin: 8px 0 0;
+  font-size: 0.84rem;
+  color: #dfbe8d;
+}
+
+.play-btn {
+  width: 100%;
+  padding: 13px 18px;
+  border: 2px solid #f6cf7f;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #749b2f 0%, #4e701c 100%);
+  color: #fff9e8;
+  font-family: inherit;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #2f460e, 0 8px 16px rgba(14, 7, 2, 0.45);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+
+.play-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #2f460e, 0 4px 8px rgba(14, 7, 2, 0.45);
+}
+
+.overlay-tip {
+  margin: 10px 0 0;
+  font-size: 0.76rem;
+  color: #cbb089;
+}
+
+.dev-credit {
+  margin: 8px 0 0;
+  font-size: 0.75rem;
+  color: #b79972;
+}
+
+.dev-credit a {
+  color: #f6cf7f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dev-credit a:hover {
+  color: #ffe8b3;
+}
+
+/* Short-screen mobile tweak */
+@media (max-height: 640px) {
+  .village-backdrop {
+    flex-basis: 24%;
+    min-height: 118px;
+  }
+
+  .board-grid {
+    gap: 7px 9px;
+  }
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f2d39c">
+  <title>Bondhu Bash — Gramer Bari Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Shared SVG defs for realistic soil grain & bamboo gradients -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <filter id="soil-noise" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="11" result="noise" />
+        <feColorMatrix type="matrix" values="
+          0.18 0 0 0 0.08
+          0 0.12 0 0 0.04
+          0 0 0.08 0 0.02
+          0 0 0 0.28 0" in="noise" result="coloredNoise" />
+        <feBlend mode="multiply" in="SourceGraphic" in2="coloredNoise" />
+      </filter>
+
+      <linearGradient id="bamboo-stalk-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#5d6e22" />
+        <stop offset="28%" stop-color="#a8b83d" />
+        <stop offset="52%" stop-color="#d4dc6b" />
+        <stop offset="78%" stop-color="#7c8c2a" />
+        <stop offset="100%" stop-color="#445017" />
+      </linearGradient>
+
+      <linearGradient id="bamboo-node-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#353f10" />
+        <stop offset="45%" stop-color="#697524" />
+        <stop offset="100%" stop-color="#2c350d" />
+      </linearGradient>
+
+      <linearGradient id="soil-mound-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#6b4528" />
+        <stop offset="32%" stop-color="#4e301a" />
+        <stop offset="75%" stop-color="#331e0f" />
+        <stop offset="100%" stop-color="#221208" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <main id="game-stage" class="game-stage">
+    <!-- LAYER 1: Early-morning Bangladeshi village backdrop -->
+    <section class="village-backdrop" aria-hidden="true">
+      <div class="morning-sun"></div>
+
+      <!-- Distant treeline, tin-roof hut, palms, and converging paddy fields -->
+      <svg class="village-scene" viewBox="0 0 800 320" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9cc3d5" />
+            <stop offset="45%" stop-color="#dfdcc2" />
+            <stop offset="82%" stop-color="#f7d69e" />
+            <stop offset="100%" stop-color="#f5c685" />
+          </linearGradient>
+          <linearGradient id="mist-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff4db" stop-opacity="0" />
+            <stop offset="55%" stop-color="#fff4db" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#f3e0bb" stop-opacity="0.1" />
+          </linearGradient>
+          <linearGradient id="paddy-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#91a84c" />
+            <stop offset="55%" stop-color="#6d8f34" />
+            <stop offset="100%" stop-color="#4d6d22" />
+          </linearGradient>
+          <linearGradient id="tin-roof" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#c97b58" />
+            <stop offset="45%" stop-color="#9a5035" />
+            <stop offset="100%" stop-color="#6e3622" />
+          </linearGradient>
+        </defs>
+
+        <!-- Sky -->
+        <rect width="800" height="230" fill="url(#sky-grad)" />
+
+        <!-- Distant hazy tree silhouette -->
+        <path d="M0,185 Q40,162 85,175 Q125,148 175,168 Q220,152 268,172 Q325,156 375,175 Q435,154 495,170 Q545,145 595,166 Q650,148 705,169 Q755,155 800,174 L800,205 L0,205 Z"
+              fill="#6a8158" opacity="0.55" />
+
+        <!-- Coconut palms (Narikel gach) left & right -->
+        <g fill="#3f552f" opacity="0.88">
+          <!-- Left tall coconut palm -->
+          <path d="M72,196 Q84,132 95,88 L101,89 Q92,135 80,196 Z" />
+          <path d="M97,90 Q66,76 42,95 Q69,88 96,94 Z" />
+          <path d="M97,89 Q74,60 55,66 Q79,72 95,91 Z" />
+          <path d="M99,88 Q106,56 130,62 Q110,70 100,90 Z" />
+          <path d="M99,90 Q128,77 148,96 Q123,89 98,94 Z" />
+          <path d="M98,91 Q114,104 125,121 Q107,108 96,93 Z" />
+
+          <!-- Second smaller palm -->
+          <path d="M132,196 Q127,154 120,118 L125,118 Q133,154 139,196 Z" />
+          <path d="M122,119 Q98,110 82,126 Q102,120 122,122 Z" />
+          <path d="M123,118 Q114,96 98,100 Q113,106 122,120 Z" />
+          <path d="M124,119 Q143,102 158,112 Q142,114 124,121 Z" />
+
+          <!-- Right coconut palm -->
+          <path d="M710,198 Q696,138 686,95 L692,94 Q703,138 718,198 Z" />
+          <path d="M689,96 Q656,82 634,102 Q662,94 689,99 Z" />
+          <path d="M689,95 Q672,66 650,72 Q674,78 688,97 Z" />
+          <path d="M691,95 Q704,64 728,71 Q707,79 692,97 Z" />
+          <path d="M691,97 Q724,84 745,104 Q718,96 691,100 Z" />
+        </g>
+
+        <!-- Banana palms (Kola gach) clump near the hut -->
+        <g fill="#537831">
+          <path d="M210,196 Q205,172 208,154 L213,154 Q212,174 215,196 Z" fill="#465e29" />
+          <path d="M210,156 Q182,143 166,158 Q188,158 210,160 Z" />
+          <path d="M211,155 Q196,131 182,135 Q199,142 211,157 Z" />
+          <path d="M212,155 Q232,136 250,147 Q231,152 212,159 Z" />
+          <path d="M212,158 Q238,155 251,170 Q231,164 211,161 Z" />
+
+          <path d="M555,196 Q560,174 558,158 L563,158 Q565,175 561,196 Z" fill="#465e29" />
+          <path d="M559,160 Q536,148 522,162 Q541,160 559,163 Z" />
+          <path d="M561,159 Q580,141 597,151 Q579,156 561,162 Z" />
+        </g>
+
+        <!-- Tin-roof village hut (Tiner ghor) -->
+        <g transform="translate(242, 134)">
+          <!-- Mud/bamboo wall -->
+          <rect x="14" y="28" width="96" height="36" fill="#9b7b56" />
+          <rect x="82" y="28" width="28" height="36" fill="#7c6041" />
+          <!-- Bamboo wall weave lines -->
+          <line x1="14" y1="40" x2="110" y2="40" stroke="#6f5539" stroke-width="1" opacity="0.5" />
+          <line x1="14" y1="52" x2="110" y2="52" stroke="#6f5539" stroke-width="1" opacity="0.5" />
+          <!-- Door & window -->
+          <rect x="28" y="37" width="16" height="27" fill="#3b2718" />
+          <rect x="57" y="38" width="14" height="12" fill="#4a311f" stroke="#5d422c" stroke-width="1.5" />
+          <!-- Corrugated tin roof -->
+          <polygon points="4,30 34,8 88,8 118,30" fill="url(#tin-roof)" />
+          <line x1="34" y1="8" x2="88" y2="8" stroke="#e4a988" stroke-width="1.5" />
+          <line x1="25" y1="15" x2="20" y2="30" stroke="#7d3e28" stroke-width="1" opacity="0.6" />
+          <line x1="45" y1="9" x2="43" y2="30" stroke="#7d3e28" stroke-width="1" opacity="0.6" />
+          <line x1="65" y1="9" x2="67" y2="30" stroke="#7d3e28" stroke-width="1" opacity="0.6" />
+          <line x1="85" y1="9" x2="91" y2="30" stroke="#7d3e28" stroke-width="1" opacity="0.6" />
+          <!-- Haystack (Khorer gada) next to hut -->
+          <path d="M116,64 Q118,40 135,34 Q152,40 155,64 Z" fill="#c29c4c" />
+          <path d="M126,38 Q135,33 144,38 L149,64 L122,64 Z" fill="#d6b25e" opacity="0.6" />
+        </g>
+
+        <!-- Morning mist band -->
+        <rect class="mist-band" x="0" y="165" width="800" height="42" fill="url(#mist-grad)" />
+
+        <!-- Paddy fields stretching to horizon with converging rows -->
+        <polygon points="0,194 800,194 800,320 0,320" fill="url(#paddy-far)" />
+        <g stroke="#8fb347" stroke-width="1.6" opacity="0.65">
+          <line x1="395" y1="194" x2="40" y2="320" />
+          <line x1="400" y1="194" x2="170" y2="320" />
+          <line x1="404" y1="194" x2="310" y2="320" />
+          <line x1="408" y1="194" x2="450" y2="320" />
+          <line x1="412" y1="194" x2="590" y2="320" />
+          <line x1="416" y1="194" x2="740" y2="320" />
+        </g>
+
+        <!-- Swaying rice/paddy tuft clumps in mid-field -->
+        <g class="paddy-sway" fill="#597c27">
+          <path d="M76,245 Q70,224 62,216 Q72,228 78,245 Q79,220 82,212 Q83,228 82,245 Q89,224 96,217 Q88,231 85,245 Z" />
+          <path d="M170,235 Q166,218 159,212 Q168,221 172,235 Q173,215 176,208 Q176,222 175,235 Q182,218 188,213 Q180,224 178,235 Z" />
+          <path d="M620,240 Q615,221 608,214 Q617,225 622,240 Q624,217 627,210 Q627,225 626,240 Q633,221 639,215 Q631,227 628,240 Z" />
+          <path d="M715,252 Q710,230 701,221 Q712,234 717,252 Q719,227 723,218 Q723,234 721,252 Q729,231 736,224 Q727,238 724,252 Z" />
+        </g>
+
+        <!-- Funny detail 1: White egret (Bok) standing in distant paddy -->
+        <g transform="translate(152, 206)">
+          <line x1="5" y1="14" x2="5" y2="23" stroke="#d49f4a" stroke-width="1.2" />
+          <line x1="9" y1="14" x2="10" y2="23" stroke="#d49f4a" stroke-width="1.2" />
+          <ellipse cx="7" cy="12" rx="6" ry="3.5" fill="#f9f7f0" />
+          <path d="M11,11 Q15,6 13,2" fill="none" stroke="#f9f7f0" stroke-width="2.4" stroke-linecap="round" />
+          <polygon points="13,1 19,3 13,4" fill="#df9b34" />
+        </g>
+
+        <!-- Funny detail 2: Scarecrow (Kak-tarua) with a gamchha on its head -->
+        <g class="scarecrow-sway" transform="translate(596, 152)">
+          <!-- Vertical bamboo pole -->
+          <rect x="20" y="14" width="4.5" height="72" rx="1.5" fill="#6b5629" />
+          <!-- Horizontal bamboo cross-arm -->
+          <rect x="-2" y="29" width="49" height="4" rx="1.5" fill="#7c6330" transform="rotate(-3 22 31)" />
+          <!-- Torn straw/kurta shirt -->
+          <path d="M11,28 L33,28 L38,57 L29,55 L23,59 L16,54 L8,58 Z" fill="#829276" />
+          <path d="M4,30 L13,29 L13,38 L3,39 Z" fill="#75846a" />
+          <path d="M31,28 L42,29 L43,37 L32,37 Z" fill="#75846a" />
+          <!-- Earthen pot (Matir hari) head with funny face -->
+          <ellipse cx="22" cy="16" rx="10.5" ry="9.5" fill="#3a281d" />
+          <!-- Chalk painted eyes & goofy smile -->
+          <circle cx="18.5" cy="15" r="2" fill="#f3efe6" />
+          <circle cx="25.5" cy="15" r="2" fill="#f3efe6" />
+          <circle cx="18.5" cy="15" r="0.8" fill="#1b120c" />
+          <circle cx="25.5" cy="15" r="0.8" fill="#1b120c" />
+          <path d="M17,20 Q22,23 27,19.5" fill="none" stroke="#f3efe6" stroke-width="1.3" stroke-linecap="round" />
+          <!-- Red-white checkered Gamchha tied on its head with fluttering tail! -->
+          <path d="M11,13 Q22,4 33,13 L32,16 Q22,11 12,16 Z" fill="#c9382b" />
+          <path d="M14,12 L18,10 M21,10 L25,10 M28,11 L31,13" stroke="#f5efe6" stroke-width="1.6" />
+          <path d="M32,13 Q40,14 43,21 Q37,20 32,16 Z" fill="#b72f23" />
+          <line x1="35" y1="15" x2="39" y2="18" stroke="#f5efe6" stroke-width="1.2" />
+          <!-- Little crow perched on the right arm -->
+          <g transform="translate(38, 22)">
+            <ellipse cx="4" cy="4" rx="4" ry="2.6" fill="#1d1e22" />
+            <circle cx="7" cy="2.2" r="2" fill="#1d1e22" />
+            <polygon points="8.5,1.8 11.5,2.6 8.5,3.2" fill="#4f5259" />
+          </g>
+        </g>
+
+        <!-- Field embankment / grass ridge (Aal) dividing paddy and ploughed plot -->
+        <path d="M0,282 Q150,270 320,280 Q500,290 660,276 Q740,270 800,278 L800,320 L0,320 Z" fill="#4f6d24" />
+        <path d="M0,294 Q190,283 390,294 Q600,304 800,288 L800,320 L0,320 Z" fill="#462b17" />
+      </svg>
+
+      <!-- Compact, earthy HUD integrated cleanly over the morning field -->
+      <header class="hud-bar" aria-label="Game status">
+        <div class="hud-pill hud-title-pill">
+          <span class="hud-brand">Bondhu Bash</span>
+        </div>
+
+        <div class="hud-metrics">
+          <div class="hud-stat">
+            <span class="hud-label">TIME</span>
+            <span id="timer-value" class="hud-val">30s</span>
+          </div>
+          <div class="hud-stat hud-stat-score">
+            <span class="hud-label">SCORE</span>
+            <span id="score-value" class="hud-val">0</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">BEST</span>
+            <span id="best-value" class="hud-val">0</span>
+          </div>
+        </div>
+
+        <button id="mute-btn" class="mute-btn" type="button" aria-label="Toggle sound" title="Sound On">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+        </button>
+      </header>
+    </section>
+
+    <!-- LAYER 2: Freshly ploughed wet dark brown farm field (Chash-er Khet) -->
+    <section class="ploughed-field" aria-label="Farm field game board">
+      <!-- Procedural soil furrows, stones, wet clods & paddy seedlings -->
+      <svg class="field-texture" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true">
+        <rect width="600" height="600" fill="#3e2615" filter="url(#soil-noise)" />
+        <!-- Ploughed wet soil furrow ridges -->
+        <g fill="none" stroke-linecap="round">
+          <path d="M-20,42 Q180,28 360,44 T620,38" stroke="#28160b" stroke-width="18" opacity="0.55" />
+          <path d="M-20,36 Q180,22 360,38 T620,32" stroke="#5c3b22" stroke-width="6" opacity="0.55" />
+
+          <path d="M-20,136 Q210,152 400,134 T620,142" stroke="#26150a" stroke-width="20" opacity="0.52" />
+          <path d="M-20,129 Q210,145 400,127 T620,135" stroke="#5b3a21" stroke-width="6" opacity="0.48" />
+
+          <path d="M-20,248 Q160,234 330,250 T620,242" stroke="#251409" stroke-width="22" opacity="0.52" />
+          <path d="M-20,240 Q160,226 330,242 T620,234" stroke="#613f25" stroke-width="6" opacity="0.45" />
+
+          <path d="M-20,364 Q220,378 410,360 T620,368" stroke="#241309" stroke-width="22" opacity="0.54" />
+          <path d="M-20,356 Q220,370 410,352 T620,360" stroke="#5d3c22" stroke-width="6" opacity="0.45" />
+
+          <path d="M-20,482 Q170,468 370,484 T620,476" stroke="#221208" stroke-width="22" opacity="0.55" />
+          <path d="M-20,474 Q170,460 370,476 T620,468" stroke="#593820" stroke-width="6" opacity="0.42" />
+        </g>
+
+        <!-- Small stones & soil clods scattered naturally -->
+        <g opacity="0.82">
+          <ellipse cx="44" cy="82" rx="7" ry="4.5" fill="#5e4d41" />
+          <ellipse cx="43" cy="81" rx="4" ry="2.2" fill="#7c685a" />
+          <ellipse cx="545" cy="96" rx="8" ry="5" fill="#2c1a0e" />
+          <ellipse cx="556" cy="102" rx="5" ry="3.2" fill="#6d594b" />
+          <ellipse cx="32" cy="312" rx="7.5" ry="4.5" fill="#29170c" />
+          <ellipse cx="566" cy="340" rx="9" ry="5.5" fill="#635145" />
+          <ellipse cx="64" cy="542" rx="8" ry="4.5" fill="#27160b" />
+          <ellipse cx="528" cy="552" rx="6.5" ry="4" fill="#6a584b" />
+          <ellipse cx="305" cy="572" rx="9" ry="5" fill="#27150b" />
+        </g>
+
+        <!-- Young green paddy seedlings / grass tufts along soil edges -->
+        <g fill="#5b8827">
+          <path d="M24,62 Q18,45 11,39 Q21,47 26,62 Q27,42 30,34 Q31,48 29,62 Q36,46 43,41 Q35,51 32,62 Z" />
+          <path d="M562,68 Q556,50 549,44 Q559,53 564,68 Q565,47 568,40 Q568,54 567,68 Q574,52 581,46 Q572,56 570,68 Z" />
+          <path d="M20,425 Q15,407 8,401 Q17,410 22,425 Q24,405 26,397 Q27,412 25,425 Q32,409 38,403 Q30,414 28,425 Z" />
+          <path d="M572,448 Q567,430 560,424 Q569,433 574,448 Q576,428 579,421 Q579,435 577,448 Q584,432 590,426 Q582,437 580,448 Z" />
+          <path d="M180,578 Q175,561 168,556 Q177,564 182,578 Q184,559 187,552 Q187,565 185,578 Q192,562 198,557 Q190,567 188,578 Z" />
+        </g>
+      </svg>
+
+      <!-- 3x3 Flat, Tappable Grid of Holes -->
+      <div id="board-grid" class="board-grid" role="grid" aria-label="3 by 3 farm holes"></div>
+    </section>
+
+    <!-- Start / End Round Overlay -->
+    <div id="overlay" class="overlay is-visible" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div class="overlay-card">
+        <div class="overlay-badge" id="overlay-badge">GRAMER BARI</div>
+        <h1 id="overlay-title" class="overlay-title">Bondhu Bash</h1>
+        <p id="overlay-subtitle" class="overlay-subtitle">
+          Munzir ar Nahin khet-e matha tullei bansh-er bari maro!
+        </p>
+
+        <div id="result-box" class="result-box hidden">
+          <div class="result-row">
+            <div class="result-item">
+              <span class="result-label">SCORE</span>
+              <span id="final-score" class="result-num">0</span>
+            </div>
+            <div class="result-divider"></div>
+            <div class="result-item">
+              <span class="result-label">BEST</span>
+              <span id="final-best" class="result-num">0</span>
+            </div>
+          </div>
+          <p id="result-breakdown" class="result-breakdown"></p>
+        </div>
+
+        <button id="start-btn" class="play-btn" type="button">
+          Khela Shuru Koro
+        </button>
+        <p class="overlay-tip">30s round &bull; Tap fast as they speed up</p>
+        <p class="dev-credit">
+          Made by <a href="https://ishmamayon.vercel.app/" target="_blank" rel="noopener noreferrer">Ishmam Ayon</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
